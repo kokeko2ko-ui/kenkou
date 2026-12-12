@@ -44,7 +44,7 @@ def upload_to_youtube(script_data: dict, video_path: str) -> str:
             "defaultLanguage": "ja",
         },
         "status": {
-            "privacyStatus": "private",  # 最初はプライベートで確認
+            "privacyStatus": "unlisted",  # 限定公開で確認してから公開に切り替える
             "selfDeclaredMadeForKids": False,
         },
     }
@@ -64,7 +64,7 @@ def upload_to_youtube(script_data: dict, video_path: str) -> str:
     video_url = f"https://www.youtube.com/watch?v={video_id}"
 
     print(f"[YouTube投稿完了] URL: {video_url}")
-    print(f"[YouTube投稿] ※現在プライベート設定です。確認後に公開に変更してください。")
+    print(f"[YouTube投稿] ※現在限定公開です。確認後に公開に変更してください。")
 
     return video_url
 
