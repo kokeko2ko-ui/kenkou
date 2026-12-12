@@ -23,7 +23,9 @@ jobs:
         run: |
           pip install -r nanahiro-auto/requirements.txt
           sudo apt-get update && sudo apt-get install -y ffmpeg imagemagick
-          sudo sed -i 's/rights="none" pattern="PDF"/rights="read|write" pattern="PDF"/' /etc/ImageMagick-6/policy.xml
+          for f in /etc/ImageMagick-*/policy.xml; do
+            if [ -f "$f" ]; then sudo sed -i 's/rights="none" pattern="PDF"/rights="read|write" pattern="PDF"/' "$f"; fi
+          done
 
       - name: パイプライン実行
         env:
